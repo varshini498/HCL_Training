@@ -1,0 +1,44 @@
+﻿===== SALES ANALYTICS =====
+Total Orders: 1000
+
+1. REVENUE BY CATEGORY
+Books: 449400.00
+Clothing: 696800.00
+Electronics: 650800.00
+
+2. TOP 3 CUSTOMERS
+Karthik: 599500.00
+Divya: 478000.00
+Priya: 359100.00
+
+3. ORDER STATUS
+Completed Orders: 750
+Pending Orders: 250
+
+4. AVERAGE BASKET SIZE
+3.00 items per order
+
+5. PRODUCT LIST
+Java Book, Jeans, Keyboard, Mouse, Python Book, T-Shirt
+
+6. ORDER REVENUE LOOKUP
+Order 1 Revenue: 1000.0
+
+7. SALES STATISTICS
+Total Revenue: 1797000.00
+Minimum Order Revenue: 300.00
+Maximum Order Revenue: 5000.00
+Average Order Revenue: 1797.00
+
+8. ADDITIONAL STREAM OPERATIONS
+Completed Count: 750
+Has Pending Orders: true
+Total Revenue using reduce: 1797000.0
+
+9. FLATTENED PRODUCT LIST
+[Mouse, Keyboard, T-Shirt, Jeans, Java Book, Python Book]
+
+10. PERFORMANCE COMPARISON
+Sequential Time: 168.38 ms
+Parallel Time: 77.13 ms
+Results Match: true
