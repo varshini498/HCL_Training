@@ -1,0 +1,7 @@
+﻿STUDENT PERFORMANCE ANALYSIS
+------------------------------
+Total Students: 10
+Passed Students: 6
+Failed Students: 4
+Highest Mark: 100
+Average Mark: 59.90
