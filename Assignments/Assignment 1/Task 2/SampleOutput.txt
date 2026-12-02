@@ -1,0 +1,12 @@
+﻿PASSED STUDENTS
+------------------------------
+ID: 101, Name: Arun, Marks: 85
+ID: 103, Name: Divya, Marks: 92
+ID: 104, Name: Karthik, Marks: 50
+ID: 106, Name: Anu, Marks: 78
+ID: 107, Name: Meena, Marks: 65
+ID: 109, Name: Kumar, Marks: 100
+------------------------------
+Total Students: 10
+Passed Students: 6
+Failed Students: 4
