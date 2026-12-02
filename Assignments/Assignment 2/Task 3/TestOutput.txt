@@ -1,0 +1,12 @@
+﻿0 -> F
+49 -> F
+50 -> D
+59 -> D
+60 -> C
+74 -> C
+75 -> B
+89 -> B
+90 -> A
+100 -> A
+-1 -> Marks must be between 0 and 100
+101 -> Marks must be between 0 and 100

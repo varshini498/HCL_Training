@@ -1,0 +1,22 @@
+﻿========================================
+   STUDENT PERFORMANCE REPORT
+========================================
+Total Students  : 10
+Passed Students : 6
+Failed Students : 4
+Highest Mark    : 100
+Average Mark    : 59.90
+========================================
+ID     Name         Marks    Grade 
+----------------------------------------
+101    Arun         85       B     
+102    Priya        45       F     
+103    Divya        92       A     
+104    Karthik      50       D     
+105    Ram          35       F     
+106    Anu          78       B     
+107    Meena        65       C     
+108    Ravi         49       F     
+109    Kumar        100      A     
+110    Nila         0        F     
+========================================
