@@ -1,0 +1,20 @@
+﻿STUDENT SEARCH USING OPTIONAL
+------------------------------
+Searching Student ID: 103
+ID: 103, Name: Divya, Marks: 92
+------------------------------
+Searching Student ID: 999
+Student not found.
+------------------------------
+Searching Student ID: 101
+ID: 101, Name: Arun, Marks: 85
+------------------------------
+Searching Student ID: 110
+ID: 110, Name: Nila, Marks: 0
+------------------------------
+Searching Student ID: -1
+Student not found.
+------------------------------
+Searching Student ID: 101
+Student not found.
+------------------------------
