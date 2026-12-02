@@ -1,0 +1,14 @@
+﻿STUDENT DETAILS
+------------------------------
+ID: 101, Name: Arun, Marks: 85
+ID: 102, Name: Priya, Marks: 45
+ID: 103, Name: Divya, Marks: 92
+ID: 104, Name: Karthik, Marks: 50
+ID: 105, Name: Ram, Marks: 35
+ID: 106, Name: Anu, Marks: 78
+ID: 107, Name: Meena, Marks: 65
+ID: 108, Name: Ravi, Marks: 49
+ID: 109, Name: Kumar, Marks: 100
+ID: 110, Name: Nila, Marks: 0
+------------------------------
+Total Students: 10
