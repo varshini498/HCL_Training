@@ -1,7 +1,16 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class Main {
+
+    public static Optional<Student> findStudent(
+            List<Student> students, int id) {
+
+        return students.stream()
+                .filter(student -> student.getId() == id)
+                .findFirst();
+    }
 
     public static void main(String[] args) {
 
@@ -20,5 +29,17 @@ public class Main {
         }
 
         System.out.println("Total Students: " + students.size());
+
+        System.out.println("\nSTUDENT SEARCH");
+
+        findStudent(students, 103).ifPresentOrElse(
+                System.out::println,
+                () -> System.out.println("Student not found")
+        );
+
+        findStudent(students, 999).ifPresentOrElse(
+                System.out::println,
+                () -> System.out.println("Student not found")
+        );
     }
 }
