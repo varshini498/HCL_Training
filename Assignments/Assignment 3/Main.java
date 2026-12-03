@@ -22,8 +22,7 @@ public class Main {
         students.add(new Student(104, "Karthik", 50));
         students.add(new Student(105, "Meena", 78));
 
-        System.out.println("STUDENT MANAGEMENT SYSTEM");
-
+System.out.println("STUDENT RECORD MANAGEMENT PORTAL");
         for (Student student : students) {
             System.out.println(student);
         }
