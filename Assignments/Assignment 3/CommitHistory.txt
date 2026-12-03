@@ -1,0 +1,19 @@
+﻿* cc4b3d4 assignment-3 task-4: add Java Maven gitignore
+*   14fff50 assignment-3 task-3: resolve heading merge conflict
+|\  
+| * de0d855 assignment-3 task-3: update heading in corrected branch B
+* |   4ff6fe2 assignment-3 task-3: merge branch A
+|\ \  
+| |/  
+|/|   
+| | * 72ed9d7 On assignment3/conflict-b: Preserve unrelated changes before Assignment 3 merge
+| | * 4a069d1 assignment-3 task-3: update heading in branch B
+| |/  
+| * eee2ff8 assignment-3 task-3: update heading in branch A
+|/  
+*   98cef83 assignment-3 task-2: merge student search feature
+|\  
+| * df28ef0 assignment-3 task-2: implement student search feature
+|/  
+* 8b2bd94 assignment-3 task-1: create student record application
+* 1bfa8aa day-5: resolve payment README merge conflict
