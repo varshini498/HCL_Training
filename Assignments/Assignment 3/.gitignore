@@ -1,0 +1,44 @@
+# Compiled Java files
+*.class
+
+# Java archive files
+*.jar
+*.war
+*.ear
+
+# Maven wrapper exception
+!/.mvn/wrapper/maven-wrapper.jar
+
+# Maven build files
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+
+# Build directories
+build/
+out/
+bin/
+
+# IDE configuration
+.vscode/
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+
+# Log files
+*.log
+
+# Sensitive files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db

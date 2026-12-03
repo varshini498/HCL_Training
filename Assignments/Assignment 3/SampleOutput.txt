@@ -1,0 +1,11 @@
+﻿STUDENT RECORD MANAGEMENT PORTAL
+ID: 101, Name: Arun, Marks: 85
+ID: 102, Name: Priya, Marks: 45
+ID: 103, Name: Divya, Marks: 92
+ID: 104, Name: Karthik, Marks: 50
+ID: 105, Name: Meena, Marks: 78
+Total Students: 5
+
+STUDENT SEARCH
+ID: 103, Name: Divya, Marks: 92
+Student not found
