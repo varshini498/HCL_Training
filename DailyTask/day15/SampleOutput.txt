@@ -1,0 +1,66 @@
+﻿===== SUBSCRIPTION CALCULATOR =====
+Reference Date: 15-12-2026
+
+1. SUBSCRIPTION DETAILS
+Subscription ID: 101
+Customer: Arun
+Plan: Monthly
+Start Date: 01-12-2026
+Expiry Date: 01-01-2027
+Grace Period Ends: 06-01-2027
+Days Remaining: 17
+Subscription Period: 1 month(s), 0 day(s)
+Status: ACTIVE
+------------------------------
+Subscription ID: 102
+Customer: Priya
+Plan: Quarterly
+Start Date: 12-09-2026
+Expiry Date: 12-12-2026
+Grace Period Ends: 17-12-2026
+Days Remaining: 0
+Subscription Period: 3 month(s), 0 day(s)
+Status: GRACE PERIOD
+------------------------------
+Subscription ID: 103
+Customer: Divya
+Plan: Monthly
+Start Date: 01-10-2026
+Expiry Date: 01-11-2026
+Grace Period Ends: 06-11-2026
+Days Remaining: 0
+Subscription Period: 1 month(s), 0 day(s)
+Status: EXPIRED
+------------------------------
+
+2. OPTIONAL.OF
+Plan: Premium
+
+3. OPTIONAL.EMPTY
+Plan: Basic
+
+4. OPTIONAL MAP
+Customer: Arun
+
+5. OPTIONAL FLATMAP
+Expiry: 01-01-2027
+
+6. OPTIONAL ORELSEGET
+Customer: Guest Customer
+
+7. CUSTOM EXCEPTION
+Subscription not found: 999
+
+8. TIME ZONE CONVERSION
+IST: 15-12-2026 10:00 IST
+UTC: 15-12-2026 04:30 UTC
+
+9. DURATION
+Remaining Hours: 24
+
+10. TEST CASES
+Before Start: NOT STARTED
+On Expiry Date: GRACE PERIOD
+On Grace End Date: EXPIRED
+Missing ID is Empty: true
+Invalid Input: ID and months must be positive
