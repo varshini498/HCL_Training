@@ -1,0 +1,49 @@
+﻿===== MODERN JAVA LAB =====
+
+1. SHAPE AREA CALCULATOR
+Circle Radius: 5.0
+Area: 78.54
+
+Rectangle Length: 6.0, Width: 4.0
+Area: 24.00
+
+Triangle Base: 8.0, Height: 5.0
+Area: 20.00
+
+Validation Error: Radius must be positive and finite
+
+2. INVOICE EMAIL
+Dear Priya,
+
+Thank you for your purchase.
+
+INVOICE DETAILS
+Product: Keyboard
+Quantity: 2
+Unit Price: Rs. 750.00
+Total Amount: Rs. 1500.00
+
+Regards,
+Sales Team
+
+
+3. IMMUTABLE COLLECTIONS
+Languages: [Java, Python, SQL]
+Roles: [Student, Admin, Faculty]
+Prices: {Mouse=500, Keyboard=1000, Laptop=50000}
+Error: List.of() cannot be modified.
+Exception: UnsupportedOperationException
+Application continues successfully.
+
+4. MODERN STRING METHODS
+Original: [   Java Programming   ]
+After strip(): [Java Programming]
+Is blank: true
+Repeat: Java Java Java 
+Number of lines: 3
+Languages:
+Java
+Python
+SQL
+
+Modern Java Lab completed successfully.
