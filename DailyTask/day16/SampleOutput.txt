@@ -1,0 +1,42 @@
+﻿===== PRICE AGGREGATOR =====
+
+1. SEQUENTIAL EXECUTION
+Supplier A: Rs. 1200.00
+Supplier B: Rs. 950.00
+Supplier C: Rs. 1100.00
+Best Price: Supplier B - Rs. 950.00
+Execution Time: 4532.63 ms
+
+2. EXECUTOR SERVICE EXECUTION
+Supplier A: Rs. 1200.00
+Supplier B: Rs. 950.00
+Supplier C: Rs. 1100.00
+Best Price: Supplier B - Rs. 950.00
+Execution Time: 2014.48 ms
+
+3. COMPLETABLE FUTURE EXECUTION
+Supplier A: Rs. 1200.00
+Supplier B: Rs. 950.00
+Supplier C: Rs. 1100.00
+Best Price: Supplier B - Rs. 950.00
+Execution Time: 2018.35 ms
+Supplier B after 10% discount: Rs. 855.00
+Combined Price of A and B: Rs. 2150.00
+
+4. SUPPLIER FAILURE HANDLING
+Supplier B failed. Skipping supplier.
+Available Suppliers: 2
+Supplier A: Rs. 1200.00
+Supplier C: Rs. 1100.00
+Best Price: Supplier C - Rs. 1100.00
+Application continued without crashing.
+
+5. TIMING COMPARISON
+Sequential: 4532.63 ms
+ExecutorService: 2014.48 ms
+CompletableFuture: 2018.35 ms
+ExecutorService Speedup: 2.25x
+CompletableFuture Speedup: 2.25x
+Async Version Faster: true
+
+Executor service shut down.
