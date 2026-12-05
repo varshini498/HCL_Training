@@ -32,7 +32,7 @@ Identified a logical error using breakpoints and variable inspection. Corrected 
 
 - Before correction: Grade B
 - After correction: Grade A
--
+
 ### Task 5 – Stack Trace Analysis
 
 Identified an ArrayIndexOutOfBoundsException caused by accessing index 5 in an array of length 3. Corrected it by accessing index 2.
