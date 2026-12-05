@@ -49,3 +49,7 @@ mvn package
 ## Learning Outcome
 
 Learned Maven dependency management, automated testing, debugging logical errors and analyzing runtime exceptions.
+
+## Status
+
+Assignment 4 completed successfully.
