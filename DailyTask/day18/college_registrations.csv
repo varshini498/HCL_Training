@@ -1,0 +1,7 @@
+StudentID,StudentName,Department,CourseID,CourseName,FacultyID,FacultyName,CourseFee
+S101,Ridhu,AIML,C01,Java,F01,Ravi,5000
+S101,Ridhu,AIML,C02,SQL,F02,Priya,4000
+S102,Meena,CSE,C01,Java,F01,Ravi,5000
+S102,Meena,CSE,C03,Python,F01,Ravi,4500
+S103,Adharsh,AIML,C02,SQL,F02,Priya,4000
+S103,Adharsh,AIML,C03,Python,F01,Ravi,4500
