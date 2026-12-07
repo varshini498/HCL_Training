@@ -1,0 +1,148 @@
+mysql> source C:/Users/dhana/Downloads/HCL_Training/DailyTask/day20/joins.sql
+Database changed
++-------------+---------------+----------+------------+
+| customer_id | customer_name | order_id | order_date |
++-------------+---------------+----------+------------+
+|           1 | Ridhu         |      101 | 2026-12-01 |
+|           2 | Meena         |      102 | 2026-12-01 |
+|           3 | Adharsh       |      103 | 2026-12-02 |
+|           1 | Ridhu         |      104 | 2026-12-03 |
+|           4 | Priya         |      105 | 2026-12-03 |
+|           5 | Arun          |      106 | 2026-12-04 |
+|           2 | Meena         |      107 | 2026-12-04 |
+|           3 | Adharsh       |      108 | 2026-12-05 |
+|           6 | Divya         |      109 | 2026-12-06 |
+|           4 | Priya         |      110 | 2026-12-07 |
++-------------+---------------+----------+------------+
+10 rows in set (0.00 sec)
+
++-------------+---------------+
+| customer_id | customer_name |
++-------------+---------------+
+|           7 | Karthik       |
+|           8 | Sneha         |
++-------------+---------------+
+2 rows in set (0.00 sec)
+
++-------------+-----------------+------------------+
+| supplier_id | supplier_name   | product_name     |
++-------------+-----------------+------------------+
+|           1 | Tech Solutions  | Laptop           |
+|           1 | Tech Solutions  | Mouse            |
+|           1 | Tech Solutions  | Keyboard         |
+|           2 | Fashion Hub     | Shirt            |
+|           2 | Fashion Hub     | Jeans            |
+|           3 | Home Essentials | Mixer            |
+|           3 | Home Essentials | Fan              |
+|           4 | Book World      | Java Programming |
+|           4 | Book World      | SQL Fundamentals |
+|           5 | Global Traders  | NULL             |
++-------------+-----------------+------------------+
+10 rows in set (0.00 sec)
+
++------------+------------------+-------------+-----------------+
+| product_id | product_name     | supplier_id | supplier_name   |
++------------+------------------+-------------+-----------------+
+|          1 | Laptop           |           1 | Tech Solutions  |
+|          2 | Mouse            |           1 | Tech Solutions  |
+|          3 | Keyboard         |           1 | Tech Solutions  |
+|          4 | Shirt            |           2 | Fashion Hub     |
+|          5 | Jeans            |           2 | Fashion Hub     |
+|          6 | Mixer            |           3 | Home Essentials |
+|          7 | Fan              |           3 | Home Essentials |
+|          8 | Java Programming |           4 | Book World      |
+|          9 | SQL Fundamentals |           4 | Book World      |
+|         10 | Headphones       |        NULL | NULL            |
+|         11 | Jacket           |        NULL | NULL            |
+|         12 | Cricket Bat      |        NULL | NULL            |
+|       NULL | NULL             |           5 | Global Traders  |
++------------+------------------+-------------+-----------------+
+13 rows in set (0.00 sec)
+
++----------+---------+
+| employee | manager |
++----------+---------+
+| Kumar    | Ravi    |
+| Lakshmi  | Ravi    |
+| Varshini | Kumar   |
+| Anitha   | Kumar   |
+| Vijay    | Lakshmi |
+| Swetha   | Lakshmi |
+| Manoj    | Lakshmi |
++----------+---------+
+7 rows in set (0.00 sec)
+
++-----------------+---------------+
+| category_name   | total_revenue |
++-----------------+---------------+
+| Electronics     |      57500.00 |
+| Home Appliances |      18000.00 |
+| Clothing        |      16000.00 |
+| Books           |       4200.00 |
+| Sports          |          0.00 |
++-----------------+---------------+
+5 rows in set (0.00 sec)
+
++-----------------+---------------------+
+| category_name   | average_order_value |
++-----------------+---------------------+
+| Electronics     |            19166.67 |
+| Home Appliances |             9000.00 |
+| Clothing        |             5333.33 |
++-----------------+---------------------+
+3 rows in set (0.00 sec)
+
++-------------+---------------+--------------+
+| customer_id | customer_name | total_orders |
++-------------+---------------+--------------+
+|           1 | Ridhu         |            2 |
+|           2 | Meena         |            2 |
+|           3 | Adharsh       |            2 |
+|           4 | Priya         |            2 |
+|           5 | Arun          |            1 |
+|           6 | Divya         |            1 |
+|           7 | Karthik       |            0 |
+|           8 | Sneha         |            0 |
++-------------+---------------+--------------+
+8 rows in set (0.00 sec)
+
++------------+--------------+---------------+
+| product_id | product_name | total_revenue |
++------------+--------------+---------------+
+|          1 | Laptop       |      50000.00 |
+|          6 | Mixer        |      10500.00 |
+|          5 | Jeans        |       8000.00 |
+|          7 | Fan          |       7500.00 |
+|          4 | Shirt        |       5000.00 |
++------------+--------------+---------------+
+5 rows in set (0.00 sec)
+
++-------------+---------------+--------------+----------------+
+| customer_id | customer_name | total_orders | total_spending |
++-------------+---------------+--------------+----------------+
+|           1 | Ridhu         |            2 |       54500.00 |
+|           3 | Adharsh       |            2 |       18000.00 |
+|           4 | Priya         |            2 |        7200.00 |
+|           2 | Meena         |            2 |        7000.00 |
+|           5 | Arun          |            1 |        7000.00 |
+|           6 | Divya         |            1 |        2000.00 |
+|           7 | Karthik       |            0 |           0.00 |
+|           8 | Sneha         |            0 |           0.00 |
++-------------+---------------+--------------+----------------+
+8 rows in set (0.00 sec)
+
++---------------+-----------+---------------+
+| customer_name | row_count | actual_orders |
++---------------+-----------+---------------+
+| Ridhu         |         2 |             2 |
+| Meena         |         2 |             2 |
+| Adharsh       |         2 |             2 |
+| Priya         |         2 |             2 |
+| Arun          |         1 |             1 |
+| Divya         |         1 |             1 |
+| Karthik       |         1 |             0 |
+| Sneha         |         1 |             0 |
++---------------+-----------+---------------+
+8 rows in set (0.00 sec)
+
+mysql> notee
