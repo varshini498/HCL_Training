@@ -1,0 +1,281 @@
+mysql> UPDATE Course SET course_fee = 5000
+    -> WHERE course_id = 201;
+Query OK, 1 row affected (0.20 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> 
+mysql> COMMIT;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> source C:/Users/dhana/Downloads/HCL_Training/Assignments/Assignment 5/schema.sql
+Query OK, 1 row affected, 1 warning (0.01 sec)
+
+Database changed
+Query OK, 0 rows affected, 1 warning (0.22 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
++-----------------------------+
+| Tables_in_student_course_db |
++-----------------------------+
+| course                      |
+| enrollment                  |
+| student                     |
++-----------------------------+
+3 rows in set (0.09 sec)
+
++--------------+--------------+------+-----+---------+-------+
+| Field        | Type         | Null | Key | Default | Extra |
++--------------+--------------+------+-----+---------+-------+
+| student_id   | int          | NO   | PRI | NULL    |       |
+| student_name | varchar(100) | NO   |     | NULL    |       |
+| email        | varchar(150) | NO   | UNI | NULL    |       |
+| department   | varchar(50)  | NO   |     | NULL    |       |
+| age          | int          | NO   |     | NULL    |       |
++--------------+--------------+------+-----+---------+-------+
+5 rows in set (0.03 sec)
+
++-----------------+---------------+------+-----+---------+-------+
+| Field           | Type          | Null | Key | Default | Extra |
++-----------------+---------------+------+-----+---------+-------+
+| course_id       | int           | NO   | PRI | NULL    |       |
+| course_name     | varchar(100)  | NO   | UNI | NULL    |       |
+| duration_months | int           | NO   |     | NULL    |       |
+| course_fee      | decimal(10,2) | NO   |     | NULL    |       |
++-----------------+---------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
++-----------------+--------------+------+-----+---------+-------+
+| Field           | Type         | Null | Key | Default | Extra |
++-----------------+--------------+------+-----+---------+-------+
+| enrollment_id   | int          | NO   | PRI | NULL    |       |
+| student_id      | int          | NO   | MUL | NULL    |       |
+| course_id       | int          | NO   | MUL | NULL    |       |
+| enrollment_date | date         | NO   |     | NULL    |       |
+| marks           | decimal(5,2) | YES  |     | NULL    |       |
++-----------------+--------------+------+-----+---------+-------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT * FROM Student;
++------------+--------------+----------------------+------------+-----+
+| student_id | student_name | email                | department | age |
++------------+--------------+----------------------+------------+-----+
+|        101 | Ridhu        | ridhu@example.com    | AIML       |  20 |
+|        102 | Meena        | meena@example.com    | CSE        |  21 |
+|        103 | Adharsh      | adharsh@example.com  | AIML       |  20 |
+|        104 | Priya        | priya@example.com    | IT         |  19 |
+|        105 | Arun         | arun@example.com     | CSE        |  22 |
+|        106 | Divya        | divya@example.com    | AIML       |  21 |
+|        107 | Karthik      | karthik@example.com  | ECE        |  20 |
+|        108 | Anitha       | anitha@example.com   | IT         |  19 |
+|        109 | Sneha        | sneha@example.com    | CSE        |  21 |
+|        110 | Varshini     | varshini@example.com | AIML       |  20 |
++------------+--------------+----------------------+------------+-----+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Course;
++-----------+--------------------+-----------------+------------+
+| course_id | course_name        | duration_months | course_fee |
++-----------+--------------------+-----------------+------------+
+|       201 | Java Programming   |               3 |    5000.00 |
+|       202 | SQL and Database   |               2 |    4000.00 |
+|       203 | Python Programming |               3 |    4500.00 |
+|       204 | Web Development    |               4 |    6000.00 |
+|       205 | Cloud Computing    |               3 |    7000.00 |
++-----------+--------------------+-----------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Enrollment;
++---------------+------------+-----------+-----------------+-------+
+| enrollment_id | student_id | course_id | enrollment_date | marks |
++---------------+------------+-----------+-----------------+-------+
+|             1 |        101 |       201 | 2026-12-01      | 85.00 |
+|             2 |        101 |       202 | 2026-12-01      | 92.00 |
+|             3 |        102 |       201 | 2026-12-01      | 78.00 |
+|             4 |        102 |       203 | 2026-12-02      | 88.00 |
+|             5 |        103 |       202 | 2026-12-02      | 95.00 |
+|             6 |        103 |       203 | 2026-12-02      | 90.00 |
+|             7 |        103 |       204 | 2026-12-03      | 82.00 |
+|             8 |        104 |       201 | 2026-12-03      | 65.00 |
+|             9 |        104 |       204 | 2026-12-03      | 72.00 |
+|            10 |        105 |       201 | 2026-12-04      | 58.00 |
+|            11 |        105 |       202 | 2026-12-04      | 70.00 |
+|            12 |        106 |       202 | 2026-12-04      | 88.00 |
+|            13 |        106 |       203 | 2026-12-05      | 84.00 |
+|            14 |        107 |       203 | 2026-12-05      | 76.00 |
+|            15 |        107 |       204 | 2026-12-05      | 68.00 |
+|            16 |        108 |       201 | 2026-12-06      | 91.00 |
+|            17 |        108 |       202 | 2026-12-06      | 85.00 |
+|            18 |        108 |       204 | 2026-12-06      |  NULL |
++---------------+------------+-----------+-----------------+-------+
+18 rows in set (0.00 sec)
+
+mysql> source C:/Users/dhana/Downloads/HCL_Training/Assignments/Assignment 5/queries.sql
+Database changed
++------------+--------------+------------+
+| student_id | student_name | department |
++------------+--------------+------------+
+|        101 | Ridhu        | AIML       |
+|        103 | Adharsh      | AIML       |
+|        106 | Divya        | AIML       |
+|        110 | Varshini     | AIML       |
++------------+--------------+------------+
+4 rows in set (0.00 sec)
+
++------------+--------------+------------+
+| student_id | student_name | department |
++------------+--------------+------------+
+|        101 | Ridhu        | AIML       |
+|        102 | Meena        | CSE        |
+|        103 | Adharsh      | AIML       |
+|        105 | Arun         | CSE        |
+|        106 | Divya        | AIML       |
+|        109 | Sneha        | CSE        |
+|        110 | Varshini     | AIML       |
++------------+--------------+------------+
+7 rows in set (0.00 sec)
+
++------------+--------------+-----+
+| student_id | student_name | age |
++------------+--------------+-----+
+|        101 | Ridhu        |  20 |
+|        103 | Adharsh      |  20 |
+|        104 | Priya        |  19 |
+|        107 | Karthik      |  20 |
+|        108 | Anitha       |  19 |
+|        110 | Varshini     |  20 |
++------------+--------------+-----+
+6 rows in set (0.00 sec)
+
++------------+--------------+
+| student_id | student_name |
++------------+--------------+
+|        103 | Adharsh      |
+|        105 | Arun         |
+|        108 | Anitha       |
++------------+--------------+
+3 rows in set (0.00 sec)
+
++--------------------+------------+
+| course_name        | course_fee |
++--------------------+------------+
+| Java Programming   |    5000.00 |
+| SQL and Database   |    4000.00 |
+| Python Programming |    4500.00 |
++--------------------+------------+
+3 rows in set (0.00 sec)
+
++------------+-----------+-------+
+| student_id | course_id | marks |
++------------+-----------+-------+
+|        101 |       201 | 85.00 |
+|        101 |       202 | 92.00 |
+|        102 |       203 | 88.00 |
+|        103 |       202 | 95.00 |
+|        103 |       203 | 90.00 |
+|        103 |       204 | 82.00 |
+|        106 |       202 | 88.00 |
+|        106 |       203 | 84.00 |
+|        108 |       201 | 91.00 |
+|        108 |       202 | 85.00 |
++------------+-----------+-------+
+10 rows in set (0.00 sec)
+
++-----------+--------------------+
+| course_id | course_name        |
++-----------+--------------------+
+|       201 | Java Programming   |
+|       203 | Python Programming |
++-----------+--------------------+
+2 rows in set (0.00 sec)
+
+mysql> source C:/Users/dhana/Downloads/HCL_Training/Assignments/Assignment 5/transactions.sql
+Database changed
++-----------+------------------+------------+
+| course_id | course_name      | course_fee |
++-----------+------------------+------------+
+|       201 | Java Programming |    5000.00 |
++-----------+------------------+------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+Query OK, 0 rows affected (0.01 sec)
+
++-----------+------------------+------------+
+| course_id | course_name      | course_fee |
++-----------+------------------+------------+
+|       201 | Java Programming |    5500.00 |
++-----------+------------------+------------+
+1 row in set (0.00 sec)
+
++---------------+------------+-------+
+| enrollment_id | student_id | marks |
++---------------+------------+-------+
+|             1 |        101 | 85.00 |
++---------------+------------+-------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
++---------------+------------+-------+
+| enrollment_id | student_id | marks |
++---------------+------------+-------+
+|             1 |        101 | 95.00 |
++---------------+------------+-------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
++---------------+------------+-------+
+| enrollment_id | student_id | marks |
++---------------+------------+-------+
+|             1 |        101 | 85.00 |
++---------------+------------+-------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
++---------------+------------+-----------+-----------------+-------+
+| enrollment_id | student_id | course_id | enrollment_date | marks |
++---------------+------------+-----------+-----------------+-------+
+|            19 |        109 |       205 | 2026-12-07      |  NULL |
++---------------+------------+-----------+-----------------+-------+
+1 row in set (0.00 sec)
+
++-----------------------+
+| temporary_enrollments |
++-----------------------+
+|                    19 |
++-----------------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Empty set (0.00 sec)
+
++-------------------+
+| final_enrollments |
++-------------------+
+|                18 |
++-------------------+
+1 row in set (0.00 sec)
+
++----------------+---------------+-------------------+----------------------+----------------+-------------------------+
+| total_students | total_courses | total_enrollments | committed_course_fee | restored_marks | temporary_record_exists |
++----------------+---------------+-------------------+----------------------+----------------+-------------------------+
+|             10 |             5 |                18 |              5500.00 |          85.00 |                       0 |
++----------------+---------------+-------------------+----------------------+----------------+-------------------------+
+1 row in set (0.00 sec)
+
+mysql> notee
