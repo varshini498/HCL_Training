@@ -1,0 +1,190 @@
+mysql> -- Verify tables
+mysql> 
+mysql> SHOW TABLES;
++-------------------------------+
+| Tables_in_bank_transaction_db |
++-------------------------------+
+| accounts                      |
+| transfer_history              |
++-------------------------------+
+2 rows in set (0.06 sec)
+
+mysql> 
+mysql> SHOW CREATE TABLE accounts;
++----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table    | Create Table                                                                                                                                                                                                                                                                                             |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| accounts | CREATE TABLE `accounts` (
+  `account_id` int NOT NULL,
+  `account_holder` varchar(100) NOT NULL,
+  `balance` decimal(12,2) NOT NULL DEFAULT '0.00',
+  PRIMARY KEY (`account_id`),
+  CONSTRAINT `chk_balance` CHECK ((`balance` >= 0))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.01 sec)
+
+mysql> 
+mysql> SHOW CREATE TABLE transfer_history;
++------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table            | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
++------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| transfer_history | CREATE TABLE `transfer_history` (
+  `transfer_id` int NOT NULL AUTO_INCREMENT,
+  `sender_id` int NOT NULL,
+  `receiver_id` int NOT NULL,
+  `amount` decimal(12,2) NOT NULL,
+  `transfer_date` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`transfer_id`),
+  KEY `fk_sender` (`sender_id`),
+  KEY `fk_receiver` (`receiver_id`),
+  CONSTRAINT `fk_receiver` FOREIGN KEY (`receiver_id`) REFERENCES `accounts` (`account_id`),
+  CONSTRAINT `fk_sender` FOREIGN KEY (`sender_id`) REFERENCES `accounts` (`account_id`),
+  CONSTRAINT `chk_different_accounts` CHECK ((`sender_id` <> `receiver_id`)),
+  CONSTRAINT `chk_transfer_amount` CHECK ((`amount` > 0))
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> -- Verify final account balances
+mysql> 
+mysql> SELECT * FROM accounts;
++------------+----------------+----------+
+| account_id | account_holder | balance  |
++------------+----------------+----------+
+|        101 | Ridhu          |  7500.00 |
+|        102 | Meena          |  7500.00 |
+|        103 | Adharsh        |  8000.00 |
+|        104 | Priya          | 12000.00 |
+|        105 | Varshini       | 15000.00 |
++------------+----------------+----------+
+5 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> -- Verify total bank balance
+mysql> 
+mysql> SELECT SUM(balance) AS total_bank_balance
+    -> FROM accounts;
++--------------------+
+| total_bank_balance |
++--------------------+
+|           50000.00 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> -- Verify successful transfers
+mysql> 
+mysql> SELECT * FROM transfer_history;
++-------------+-----------+-------------+---------+---------------------+
+| transfer_id | sender_id | receiver_id | amount  | transfer_date       |
++-------------+-----------+-------------+---------+---------------------+
+|           1 |       101 |         102 | 2000.00 | 2026-12-09 17:55:03 |
+|           3 |       101 |         102 |  500.00 | 2026-12-09 18:13:43 |
++-------------+-----------+-------------+---------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT COUNT(*) AS successful_transfers
+    -> FROM transfer_history;
++----------------------+
+| successful_transfers |
++----------------------+
+|                    2 |
++----------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> -- Verify autocommit
+mysql> 
+mysql> SELECT @@autocommit AS autocommit_status;
++-------------------+
+| autocommit_status |
++-------------------+
+|                 1 |
++-------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> -- Verify isolation level
+mysql> 
+mysql> SELECT @@transaction_isolation
+    -> AS current_isolation_level;
++-------------------------+
+| current_isolation_level |
++-------------------------+
+| REPEATABLE-READ         |
++-------------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> -- Verify rollback without changing final data
+mysql> 
+mysql> START TRANSACTION;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> 
+mysql> SELECT balance AS original_balance
+    -> FROM accounts
+    -> WHERE account_id = 101;
++------------------+
+| original_balance |
++------------------+
+|          7500.00 |
++------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> UPDATE accounts
+    -> SET balance = balance - 1000
+    -> WHERE account_id = 101;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> 
+mysql> SELECT balance AS temporary_balance
+    -> FROM accounts
+    -> WHERE account_id = 101;
++-------------------+
+| temporary_balance |
++-------------------+
+|           6500.00 |
++-------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> ROLLBACK;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> 
+mysql> SELECT balance AS restored_balance
+    -> FROM accounts
+    -> WHERE account_id = 101;
++------------------+
+| restored_balance |
++------------------+
+|          7500.00 |
++------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> -- Final consistency verification
+mysql> 
+mysql> SELECT SUM(balance) AS final_bank_balance
+    -> FROM accounts;
++--------------------+
+| final_bank_balance |
++--------------------+
+|           50000.00 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> notee
