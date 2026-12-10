@@ -1,0 +1,206 @@
+mysql> 
+mysql> USE course_enrollment_db;
+Database changed
+mysql> 
+mysql> SHOW TABLES;
++--------------------------------+
+| Tables_in_course_enrollment_db |
++--------------------------------+
+| course                         |
+| enrollment                     |
+| payment                        |
+| student                        |
+| studentenrollmentview          |
++--------------------------------+
+5 rows in set (0.01 sec)
+
+mysql> 
+mysql> SOURCE queries.sql;
+Database changed
++------------+--------------+------------+------------------------+
+| student_id | student_name | department | email                  |
++------------+--------------+------------+------------------------+
+|        101 | Subiksha     | AIML       | subiksha@example.com   |
+|        102 | Varshini     | AIML       | varshini@example.com   |
+|        103 | Kalaimathi   | AIML       | kalaimathi@example.com |
+|        104 | Priya        | AIML       | priya@example.com      |
++------------+--------------+------------+------------------------+
+4 rows in set (0.00 sec)
+
++-----------+-----------------------------+-------------------------+------------+
+| course_id | course_name                 | category                | course_fee |
++-----------+-----------------------------+-------------------------+------------+
+|       204 | SQL and Database Management | Database                |    5000.00 |
+|       202 | Python Programming          | Programming             |    8000.00 |
+|       201 | Java Full Stack Development | Programming             |   15000.00 |
+|       203 | Machine Learning            | Artificial Intelligence |   18000.00 |
++-----------+-----------------------------+-------------------------+------------+
+4 rows in set (0.00 sec)
+
++------------+--------------+---------------+
+| student_id | student_name | total_courses |
++------------+--------------+---------------+
+|        108 | Sneha        |             3 |
+|        101 | Subiksha     |             2 |
+|        102 | Varshini     |             2 |
+|        103 | Kalaimathi   |             2 |
+|        105 | Adharsh      |             2 |
+|        106 | Rahul        |             2 |
++------------+--------------+---------------+
+6 rows in set (0.00 sec)
+
++------------+--------------+------------+-----------------------------+-----------------+-----------+
+| student_id | student_name | department | course_name                 | enrollment_date | status    |
++------------+--------------+------------+-----------------------------+-----------------+-----------+
+|        101 | Subiksha     | AIML       | Java Full Stack Development | 2026-10-01      | COMPLETED |
+|        101 | Subiksha     | AIML       | Machine Learning            | 2026-10-02      | ACTIVE    |
+|        102 | Varshini     | AIML       | Java Full Stack Development | 2026-10-02      | ACTIVE    |
+|        102 | Varshini     | AIML       | SQL and Database Management | 2026-10-03      | COMPLETED |
+|        103 | Kalaimathi   | AIML       | Machine Learning            | 2026-10-03      | ACTIVE    |
+|        103 | Kalaimathi   | AIML       | Python Programming          | 2026-10-04      | COMPLETED |
+|        104 | Priya        | AIML       | SQL and Database Management | 2026-10-04      | ACTIVE    |
+|        105 | Adharsh      | CSE        | Java Full Stack Development | 2026-10-05      | COMPLETED |
+|        105 | Adharsh      | CSE        | Cloud Computing             | 2026-10-05      | ACTIVE    |
+|        106 | Rahul        | CSE        | Java Full Stack Development | 2026-10-06      | ACTIVE    |
+|        106 | Rahul        | CSE        | Python Programming          | 2026-10-06      | ACTIVE    |
+|        107 | Arun         | CSE        | SQL and Database Management | 2026-10-07      | CANCELLED |
+|        108 | Sneha        | IT         | Java Full Stack Development | 2026-10-07      | COMPLETED |
+|        108 | Sneha        | IT         | Machine Learning            | 2026-10-08      | ACTIVE    |
+|        108 | Sneha        | IT         | Python Programming          | 2026-10-08      | ACTIVE    |
+|        109 | Ridhu        | IT         | Python Programming          | 2026-12-10      | ACTIVE    |
+|        110 | Divya        | IT         | NULL                        | NULL            | NULL      |
++------------+--------------+------------+-----------------------------+-----------------+-----------+
+17 rows in set (0.00 sec)
+
++------------+--------------+------------+
+| student_id | student_name | department |
++------------+--------------+------------+
+|        110 | Divya        | IT         |
++------------+--------------+------------+
+1 row in set (0.00 sec)
+
++-----------+-----------------------------+-------------------+
+| course_id | course_name                 | total_enrollments |
++-----------+-----------------------------+-------------------+
+|       201 | Java Full Stack Development |                 5 |
+|       202 | Python Programming          |                 4 |
+|       203 | Machine Learning            |                 3 |
+|       204 | SQL and Database Management |                 3 |
+|       205 | Cloud Computing             |                 1 |
++-----------+-----------------------------+-------------------+
+5 rows in set (0.00 sec)
+
++-----------+-----------------------------+-------------------+
+| course_id | course_name                 | total_enrollments |
++-----------+-----------------------------+-------------------+
+|       201 | Java Full Stack Development |                 5 |
+|       202 | Python Programming          |                 4 |
++-----------+-----------------------------+-------------------+
+2 rows in set (0.00 sec)
+
++---------------+
+| total_revenue |
++---------------+
+|     143000.00 |
++---------------+
+1 row in set (0.00 sec)
+
++-----------+-----------------------------+----------------+
+| course_id | course_name                 | course_revenue |
++-----------+-----------------------------+----------------+
+|       201 | Java Full Stack Development |       45000.00 |
+|       203 | Machine Learning            |       36000.00 |
+|       202 | Python Programming          |       32000.00 |
+|       205 | Cloud Computing             |       25000.00 |
+|       204 | SQL and Database Management |        5000.00 |
++-----------+-----------------------------+----------------+
+5 rows in set (0.00 sec)
+
++------------+--------------+-----------------------------+---------------+------------+-------------------+
+| student_id | student_name | course_name                 | enrollment_id | course_fee | enrollment_status |
++------------+--------------+-----------------------------+---------------+------------+-------------------+
+|        102 | Varshini     | Java Full Stack Development |           303 |   15000.00 | ACTIVE            |
+|        104 | Priya        | SQL and Database Management |           307 |    5000.00 | ACTIVE            |
+|        106 | Rahul        | Java Full Stack Development |           310 |   15000.00 | ACTIVE            |
+|        108 | Sneha        | Machine Learning            |           314 |   18000.00 | ACTIVE            |
++------------+--------------+-----------------------------+---------------+------------+-------------------+
+4 rows in set (0.00 sec)
+
++----------------+----------------+--------------+
+| payment_status | total_payments | total_amount |
++----------------+----------------+--------------+
+| FAILED         |              2 |     20000.00 |
+| PENDING        |              3 |     38000.00 |
+| SUCCESS        |             11 |    143000.00 |
++----------------+----------------+--------------+
+3 rows in set (0.00 sec)
+
++------------+----------------+-------------------+
+| department | total_students | total_enrollments |
++------------+----------------+-------------------+
+| AIML       |              4 |                 7 |
+| CSE        |              3 |                 5 |
+| IT         |              3 |                 4 |
++------------+----------------+-------------------+
+3 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT * FROM StudentEnrollmentView;
++--------------+-----------------------------+-----------------+----------------+
+| student_name | course_name                 | enrollment_date | payment_status |
++--------------+-----------------------------+-----------------+----------------+
+| Subiksha     | Java Full Stack Development | 2026-10-01      | SUCCESS        |
+| Varshini     | Java Full Stack Development | 2026-10-02      | PENDING        |
+| Adharsh      | Java Full Stack Development | 2026-10-05      | SUCCESS        |
+| Rahul        | Java Full Stack Development | 2026-10-06      | FAILED         |
+| Sneha        | Java Full Stack Development | 2026-10-07      | SUCCESS        |
+| Kalaimathi   | Python Programming          | 2026-10-04      | SUCCESS        |
+| Rahul        | Python Programming          | 2026-10-06      | SUCCESS        |
+| Sneha        | Python Programming          | 2026-10-08      | SUCCESS        |
+| Ridhu        | Python Programming          | 2026-12-10      | SUCCESS        |
+| Subiksha     | Machine Learning            | 2026-10-02      | SUCCESS        |
+| Kalaimathi   | Machine Learning            | 2026-10-03      | SUCCESS        |
+| Sneha        | Machine Learning            | 2026-10-08      | PENDING        |
+| Varshini     | SQL and Database Management | 2026-10-03      | SUCCESS        |
+| Priya        | SQL and Database Management | 2026-10-04      | PENDING        |
+| Arun         | SQL and Database Management | 2026-10-07      | FAILED         |
+| Adharsh      | Cloud Computing             | 2026-10-05      | SUCCESS        |
++--------------+-----------------------------+-----------------+----------------+
+16 rows in set (0.00 sec)
+
+mysql> 
+mysql> SHOW INDEX FROM Enrollment;
++------------+------------+------------------------+--------------+-----------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table      | Non_unique | Key_name               | Seq_in_index | Column_name     | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++------------+------------+------------------------+--------------+-----------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| enrollment |          0 | PRIMARY                |            1 | enrollment_id   | A         |          15 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| enrollment |          0 | uq_student_course      |            1 | student_id      | A         |           8 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| enrollment |          0 | uq_student_course      |            2 | course_id       | A         |          15 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| enrollment |          1 | fk_enrollment_course   |            1 | course_id       | A         |           5 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| enrollment |          1 | idx_student_enrollment |            1 | student_id      | A         |           8 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| enrollment |          1 | idx_student_enrollment |            2 | enrollment_date | A         |          12 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++------------+------------+------------------------+--------------+-----------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+6 rows in set (0.01 sec)
+
+mysql> 
+mysql> SELECT * FROM Enrollment
+    -> WHERE enrollment_id IN (316, 317);
++---------------+------------+-----------+-----------------+--------+
+| enrollment_id | student_id | course_id | enrollment_date | status |
++---------------+------------+-----------+-----------------+--------+
+|           316 |        109 |       202 | 2026-12-10      | ACTIVE |
++---------------+------------+-----------+-----------------+--------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> SELECT * FROM Payment
+    -> WHERE payment_id IN (416, 417);
++------------+---------------+---------+--------------+----------------+
+| payment_id | enrollment_id | amount  | payment_date | payment_status |
++------------+---------------+---------+--------------+----------------+
+|        416 |           316 | 8000.00 | 2026-12-10   | SUCCESS        |
++------------+---------------+---------+--------------+----------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> NOTEE;
