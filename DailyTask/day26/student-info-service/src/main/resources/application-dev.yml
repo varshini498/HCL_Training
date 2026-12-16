@@ -1,0 +1,12 @@
+server:
+  port: 8090
+
+student:
+  application-name: Student Service Dev
+  college-name: Demo College
+  max-students: 10
+
+spring:
+  devtools:
+    restart:
+      enabled: true

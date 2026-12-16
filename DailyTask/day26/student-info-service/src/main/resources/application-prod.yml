@@ -1,0 +1,18 @@
+server:
+  port: 8091
+
+student:
+  application-name: Student Service
+  college-name: Bannari Amman Institute of Technology
+  max-students: 1000
+
+spring:
+  devtools:
+    restart:
+      enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

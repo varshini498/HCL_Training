@@ -1,0 +1,12 @@
+server:
+  port: 8092
+
+student:
+  application-name: Student Service Test
+  college-name: Test College
+  max-students: 5
+
+spring:
+  devtools:
+    restart:
+      enabled: false

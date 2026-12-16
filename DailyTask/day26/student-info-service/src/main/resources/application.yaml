@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: student-info-service
+
+  profiles:
+    default: dev
+
+server:
+  port: 8090
+  address: 127.0.0.1
+
+student:
+  application-name: Student Information Service
+  college-name: Demo College
+  max-students: 100
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,conditions
+
+  endpoint:
+    health:
+      show-details: never
