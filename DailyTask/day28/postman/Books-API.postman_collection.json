@@ -1,0 +1,138 @@
+{
+    "info": {
+        "name": "Day 28 - Books REST API",
+        "description": "RESTful API development using Spring Boot",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://127.0.0.1:8093/api/v1/books"
+        },
+        {
+            "key": "bookId",
+            "value": "1"
+        }
+    ],
+    "item": [
+        {
+            "name": "Create Book",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Book created successfully', function () {",
+                            "    pm.response.to.have.status(201);",
+                            "});",
+                            "if (pm.response.code === 201) {",
+                            "    pm.collectionVariables.set('bookId', pm.response.json().id);",
+                            "}"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"Java Programming\",\n    \"author\": \"James\",\n    \"price\": 450\n}"
+                },
+                "url": "{{baseUrl}}"
+            }
+        },
+        {
+            "name": "Get All Books",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}"
+            }
+        },
+        {
+            "name": "Get Book By ID",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/{{bookId}}"
+            }
+        },
+        {
+            "name": "Search Books By Title",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}?title=Java"
+            }
+        },
+        {
+            "name": "Update Book",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"Advanced Java Programming\",\n    \"author\": \"James\",\n    \"price\": 550\n}"
+                },
+                "url": "{{baseUrl}}/{{bookId}}"
+            }
+        },
+        {
+            "name": "Delete Book",
+            "request": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/{{bookId}}"
+            }
+        },
+        {
+            "name": "Book Not Found - 404",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/{{bookId}}"
+            }
+        },
+        {
+            "name": "Empty Title - 400",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"\",\n    \"author\": \"James\",\n    \"price\": 450\n}"
+                },
+                "url": "{{baseUrl}}"
+            }
+        },
+        {
+            "name": "Invalid Price - 400",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"Python Programming\",\n    \"author\": \"James\",\n    \"price\": -100\n}"
+                },
+                "url": "{{baseUrl}}"
+            }
+        }
+    ]
+}
