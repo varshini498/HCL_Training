@@ -1,0 +1,179 @@
+{
+    "info":  {
+                 "name":  "Day 29 - Books API",
+                 "description":  "REST API CRUD, PATCH, content negotiation, nested resources and API versioning.",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://127.0.0.1:8093/api/v1"
+                     },
+                     {
+                         "key":  "bookId",
+                         "value":  "1"
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "01 - Create Book",
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Book created\u0027, function () {",
+                                                                   "    pm.response.to.have.status(201);",
+                                                                   "});",
+                                                                   "pm.collectionVariables.set(\u0027bookId\u0027, pm.response.json().id);"
+                                                               ]
+                                                  }
+                                   }
+                               ],
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"title\": \"Java Programming\",\n  \"author\": \"James\",\n  \"price\": 450\n}"
+                                              },
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/books"
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "02 - Get Books JSON",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/books"
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "03 - Get Books XML",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/xml"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/books"
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "04 - Get Book By ID",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/books/{{bookId}}"
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "05 - Search Books",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/books?title=Java"
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "06 - Update Book",
+                     "request":  {
+                                     "method":  "PUT",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"title\": \"Advanced Java Programming\",\n  \"author\": \"James\",\n  \"price\": 550\n}"
+                                              },
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/books/{{bookId}}"
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "07 - Partially Update Book",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"price\": 600\n}"
+                                              },
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/books/{{bookId}}"
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "08 - Get Books By Author",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/authors/1/books"
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "09 - Delete Book",
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/books/{{bookId}}"
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "10 - Book Not Found",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/books/{{bookId}}"
+                                             }
+                                 }
+                 }
+             ]
+}
