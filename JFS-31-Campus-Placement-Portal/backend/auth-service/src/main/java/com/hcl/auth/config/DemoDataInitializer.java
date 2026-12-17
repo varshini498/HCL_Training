@@ -14,6 +14,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 
 @Component
@@ -51,7 +52,7 @@ public class DemoDataInitializer implements CommandLineRunner {
                             + "and must not exceed 72 UTF-8 bytes");
         }
 
-        List<String> demoEmails = List.of(
+        List<String> demoEmails = new ArrayList<>(List.of(
                 "officer@example.com",
                 "tcs@example.com",
                 "infosys@example.com",
@@ -67,8 +68,11 @@ public class DemoDataInitializer implements CommandLineRunner {
                 "divya@example.com",
                 "karthik@example.com",
                 "faculty@example.com"
-        );
-
+));
+// Include additional student demo accounts
+for (int i = 11; i <= 100; i++) {
+    demoEmails.add("student" + i + "@example.com");
+}
         int updatedCount = 0;
 
         for (String email : demoEmails) {
