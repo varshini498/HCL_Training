@@ -36,16 +36,6 @@ GET /api/students/{id}/grade
 - Service behavior verification
 - MockMvc integration testing
 
-## Execution Commands
-
-Run tests and generate coverage:
-
-    mvn clean verify
-
-Run code-quality scan:
-
-    mvn pmd:pmd
-
 ## Results
 
 - Total tests: 13
@@ -55,12 +45,3 @@ Run code-quality scan:
 - Branch coverage: 100%
 - PMD violations reported: 0
 
-## Submission
-
-- src/main/ - Application source code
-- src/test/ - Test source code
-- output/test-reports/ - JUnit reports
-- output/coverage-report/ - JaCoCo reports
-- output/pmd.html - Code-quality report
-- output/pmd.xml - PMD scan results
-- QualitySummary.md - Defect and quality summary
