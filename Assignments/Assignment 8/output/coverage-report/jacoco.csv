@@ -1,0 +1,7 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+testing,com.hcl.testing.service,StudentService,0,29,0,0,0,7,0,3,0,3
+testing,com.hcl.testing.service,GradeCalculator,0,25,0,8,0,8,0,6,0,2
+testing,com.hcl.testing.controller,StudentController,0,13,0,0,0,5,0,2,0,2
+testing,com.hcl.testing.repository,StudentRepository,0,54,0,0,0,7,0,2,0,2
+testing,com.hcl.testing,TestingApplication,5,3,0,0,2,1,1,1,1,1
+testing,com.hcl.testing.model,Student,0,12,0,0,0,1,0,1,0,1
