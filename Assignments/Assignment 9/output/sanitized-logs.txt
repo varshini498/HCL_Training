@@ -1,0 +1,9 @@
+2026-12-28 21:50:24 INFO  [requestId=N/A] com.hcl.logging.LoggingApplication - Application started successfully
+2026-12-28 21:51:20 INFO  [requestId=29ccef5e-3b06-414d-98ec-84a120886330] c.h.l.controller.StudentController - Grade request received
+2026-12-28 21:51:20 INFO  [requestId=29ccef5e-3b06-414d-98ec-84a120886330] c.hcl.logging.service.StudentService - Grade calculation started
+2026-12-28 21:51:20 INFO  [requestId=29ccef5e-3b06-414d-98ec-84a120886330] c.hcl.logging.service.StudentService - Grade calculation completed successfully
+2026-12-28 21:51:50 INFO  [requestId=d12eb022-25b3-4ca8-b592-f9f43f1d9725] c.h.l.controller.StudentController - Grade request received
+2026-12-28 21:51:50 INFO  [requestId=d12eb022-25b3-4ca8-b592-f9f43f1d9725] c.hcl.logging.service.StudentService - Grade calculation started
+2026-12-28 21:51:50 WARN  [requestId=d12eb022-25b3-4ca8-b592-f9f43f1d9725] c.hcl.logging.service.StudentService - Validation failed: marks outside allowed range
+2026-12-28 21:52:05 INFO  [requestId=d9bbefaa-cbc3-4a69-9480-fb96edb8d3a0] c.h.l.controller.StudentController - Service failure test requested
+2026-12-28 21:52:05 ERROR [requestId=d9bbefaa-cbc3-4a69-9480-fb96edb8d3a0] c.hcl.logging.service.StudentService - Student service failed: simulated service failure
